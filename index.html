@@ -207,6 +207,20 @@
     .canais .botao small { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  /* ---------- Galeria do jogo ---------- */
+  .galeria { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .galeria li { display: flex; }
+  .galeria-item { display: flex; flex-direction: column; width: 100%; padding: 0; border: 1px solid var(--linha); border-radius: 10px; overflow: hidden; background: var(--fundo-2); color: inherit; font: inherit; cursor: zoom-in; text-align: left; }
+  .galeria-item img { width: 100%; height: auto; aspect-ratio: 1340 / 800; object-fit: cover; }
+  .galeria-item span { display: block; flex: 1; padding: 8px 10px 10px; font-size: 13px; line-height: 1.35; color: var(--apoio); }
+  .galeria-item:hover { border-color: var(--ciano-escuro); }
+  @media (max-width: 640px) { .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ampliada { width: min(96vw, 1200px); max-height: 92vh; padding: 0; border: 1px solid var(--linha); border-radius: 12px; background: var(--fundo); color: var(--texto); overflow: hidden; }
+  .ampliada::backdrop { background: rgba(3, 10, 14, .85); }
+  .ampliada img { width: 100%; height: auto; max-height: 80vh; object-fit: contain; background: var(--fundo-2); }
+  .ampliada p { margin: 0; padding: 10px 56px 12px 16px; font-size: 15px; color: var(--apoio); }
+  .ampliada button { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--linha); background: color-mix(in srgb, var(--fundo) 85%, transparent); color: var(--texto); font-size: 22px; line-height: 1; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -353,15 +367,21 @@
             <h4>O que foi feito</h4>
             <ul class="entregas">
               <li>10 mundos e 100 fases, com cerca de mil falas gravadas</li>
+              <li>Inglês com números e cores, em pergunta falada e escrita</li>
               <li>Escrita com o dedo e personagem que a criança monta</li>
               <li>Painel dos pais com desempenho e limite de tempo</li>
               <li>Funciona sem internet</li>
               <li>Login com código por e-mail</li>
               <li>Testes automáticos</li>
             </ul>
-            <figure style="margin:18px 0 0"><img src="assets/app-galaxia.webp" alt="Tela inicial do jogo: uma galáxia em 3D com planetas, um personagem de capa e o botão de jogar" width="1340" height="800" loading="lazy" style="max-width:100%;height:auto"><figcaption style="margin-top:8px;font-size:14px;color:var(--apoio)">Galáxia com os 10 mundos</figcaption></figure>
-            <figure style="margin:18px 0 0"><img src="assets/app-fase.webp" alt="Fase de contas do jogo: a criança escolhe o resultado de 300 + 200 entre três botões grandes" width="1340" height="800" loading="lazy" style="max-width:100%;height:auto"><figcaption style="margin-top:8px;font-size:14px;color:var(--apoio)">Uma fase de contas, com perguntas faladas</figcaption></figure>
-            <figure style="margin:18px 0 0"><img src="assets/app-painel.webp" alt="Painel dos pais com fases feitas, estrelas, tempo de uso e desempenho em cada mundo" width="1340" height="800" loading="lazy" style="max-width:100%;height:auto"><figcaption style="margin-top:8px;font-size:14px;color:var(--apoio)">Painel dos pais (dados de teste)</figcaption></figure>
+            <ul class="galeria" aria-label="Capturas do jogo">
+              <li><button type="button" class="galeria-item" data-ampliar="assets/app-1-login.webp" data-alt="Tela de login dos pais sobre a galáxia do jogo, com campos de e-mail e senha vazios" data-leg="Login dos pais, na galáxia"><img src="assets/app-1-login.webp" alt="Tela de login dos pais sobre a galáxia do jogo, com campos de e-mail e senha vazios" width="1340" height="800" loading="lazy" decoding="async"><span>Login dos pais, na galáxia</span></button></li>
+              <li><button type="button" class="galeria-item" data-ampliar="assets/app-2-carrossel.webp" data-alt="Carrossel com os 10 mundos do jogo, cada um em um planeta" data-leg="Os 10 mundos"><img src="assets/app-2-carrossel.webp" alt="Carrossel com os 10 mundos do jogo, cada um em um planeta" width="1340" height="800" loading="lazy" decoding="async"><span>Os 10 mundos</span></button></li>
+              <li><button type="button" class="galeria-item" data-ampliar="assets/app-3-ingles.webp" data-alt="Mundo do Inglês: a pergunta escrita &quot;Qual é o número five?&quot; com três botões de resposta" data-leg="Mundo do Inglês"><img src="assets/app-3-ingles.webp" alt="Mundo do Inglês: a pergunta escrita &quot;Qual é o número five?&quot; com três botões de resposta" width="1340" height="800" loading="lazy" decoding="async"><span>Mundo do Inglês</span></button></li>
+              <li><button type="button" class="galeria-item" data-ampliar="assets/app-4-contas.webp" data-alt="Fase de contas na pista de corrida: 300 + 200, com três respostas para escolher" data-leg="Contas na pista de corrida"><img src="assets/app-4-contas.webp" alt="Fase de contas na pista de corrida: 300 + 200, com três respostas para escolher" width="1340" height="800" loading="lazy" decoding="async"><span>Contas na pista de corrida</span></button></li>
+              <li><button type="button" class="galeria-item" data-ampliar="assets/app-5-guarda.webp" data-alt="Guarda-roupa com o personagem e as peças e fantasias para escolher" data-leg="Guarda-roupa do personagem"><img src="assets/app-5-guarda.webp" alt="Guarda-roupa com o personagem e as peças e fantasias para escolher" width="1340" height="800" loading="lazy" decoding="async"><span>Guarda-roupa do personagem</span></button></li>
+              <li><button type="button" class="galeria-item" data-ampliar="assets/app-6-painel.webp" data-alt="Painel dos pais com fases feitas, estrelas, tempo de uso e desempenho em cada mundo" data-leg="Painel dos pais (dados de teste)"><img src="assets/app-6-painel.webp" alt="Painel dos pais com fases feitas, estrelas, tempo de uso e desempenho em cada mundo" width="1340" height="800" loading="lazy" decoding="async"><span>Painel dos pais (dados de teste)</span></button></li>
+            </ul>
           </div>
         </article>
       </div>
@@ -557,6 +577,25 @@
 
     montar();
     if (calmo) desenhar(); else requestAnimationFrame(desenhar);
+  })();
+</script>
+
+<dialog class="ampliada" id="ampliada" aria-label="Captura ampliada">
+  <img id="ampliada-img" src="" alt="">
+  <p id="ampliada-leg"></p>
+  <button type="button" id="ampliada-fechar" aria-label="Fechar">&times;</button>
+</dialog>
+<script>
+  (function () {
+    var d = document.getElementById('ampliada'); if (!d || !d.showModal) return;
+    var img = document.getElementById('ampliada-img'), leg = document.getElementById('ampliada-leg');
+    document.querySelectorAll('.galeria-item').forEach(function (b) {
+      b.addEventListener('click', function () {
+        img.src = b.dataset.ampliar; img.alt = b.dataset.alt; leg.textContent = b.dataset.leg; d.showModal();
+      });
+    });
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    document.getElementById('ampliada-fechar').addEventListener('click', function () { d.close(); });
   })();
 </script>
 </body>
